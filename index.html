@@ -393,38 +393,43 @@ body.host select,body.host input[type=text],body.host textarea{background:var(--
 .pch.A,.pch.B{background:linear-gradient(180deg,var(--i700),var(--i800))}
 .pch.sel{background:var(--mist)}
 /* 이름표 (데블스플랜풍) */
-.ntag{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:.75em .9em .95em;background:linear-gradient(180deg,var(--i700),var(--i800));border:1px solid var(--line);clip-path:var(--cut6);color:var(--tl);transition:opacity .25s,background .25s,transform .1s;user-select:none}
-.ntop{display:flex;justify-content:space-between;font-family:var(--ui);font-size:.62em;font-weight:800;letter-spacing:.18em;color:var(--warm)}
-.ntop b:first-child{color:var(--ts);font-weight:700}
-.nnm{display:block;margin:.55em 0 .1em;text-align:center;font-family:var(--serif);font-weight:700;font-size:1.45em;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nbar{position:absolute;left:0;right:0;bottom:0;height:.28em;background:var(--c)}
-.ntag.on{background:var(--mist);color:var(--ink);border-color:var(--warm)}.ntag.on .ntop b:first-child{color:var(--i500)}.ntag.on .ntop{color:#8a6d2f}
-.ntag.off{opacity:.42;background:transparent;border-style:dashed}.ntag.off .nbar{opacity:.35}
-.ntag.big{font-size:22px;width:230px;padding:16px 20px 20px}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;font-size:16px}
-.tgrid .ntag{cursor:pointer}.tgrid .ntag:active{transform:scale(.97)}
-.tgrid .ntag.pick{background:var(--mist);color:var(--ink);box-shadow:inset 0 0 0 3px var(--i500)}.tgrid .ntag.pick .ntop{color:#8a6d2f}
-.tgrid .ntag.lock{opacity:.32;cursor:not-allowed}.tgrid .ntag.lock .nnm::after{content:' · 입장함';font-family:var(--ui);font-size:.5em;letter-spacing:0;font-weight:600}
-.tgrid .ntag.me:not(.pick){border-color:var(--warm)}
 .joinbar{position:sticky;bottom:0;padding:14px 0 10px;background:linear-gradient(180deg,transparent,var(--i950) 30%)}
 .joinbar .go{margin-top:0}
 .pwrap .err{color:var(--errl)}
 .lplayers .tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.8vw;margin-top:0;font-size:1.2vw}
-.lplayers .tgrid .ntag{cursor:default}
 .lobby{grid-template-columns:.82fr 1.18fr}
-.lplayers .ntag{padding:.8em .8em 1em}
-.lplayers .ntag .nnm{font-size:1.5em;letter-spacing:.04em;margin:.5em 0 .15em}
 .tgrid{gap:8px;font-size:14px;margin-top:14px}
-.tgrid .ntag{padding:.6em .8em .85em}
-.tgrid .ntag .nnm{font-size:1.4em;margin:.35em 0 .05em}
 .mybig{margin-top:26px}
 .lobby .qr{flex-direction:column;align-items:flex-start;gap:1.1vw}
 .lobby .qr .code{width:13vw;height:13vw}
 .lobby .qr .url{white-space:nowrap;word-break:normal;font-size:1.15vw}
 .mybig{display:flex;justify-content:center}
-.mtag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;background:var(--i700);border-bottom:3px solid var(--c);clip-path:var(--cut6);font-family:var(--serif);font-weight:700;color:var(--tl);font-size:14px}
-.mtag b{font-family:var(--ui);font-size:11px;color:var(--warm);letter-spacing:.08em}
 .mscore{margin-left:8px;font-weight:700;color:var(--tl)}
+/* 이름표: 데블스플랜 참고형 (육각 판 + 양옆 마름모) */
+.ntag{--h:1.15em;position:relative;display:flex;align-items:center;min-width:0;padding:.35em 0;user-select:none;transition:opacity .25s,filter .25s,transform .1s}
+.nline{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,#8F7FD6,#C9BEF5 50%,#8F7FD6)}
+.nline::before,.nline::after{content:'';position:absolute;top:50%;width:.52em;height:.52em;background:var(--c);border:1px solid #DCD3FF;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 .4em rgba(0,0,0,.35)}
+.nline::before{left:.12em}.nline::after{right:.12em}
+.nplate{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:2.6em;margin:0 .85em;background:#BBA9F4;clip-path:polygon(0 50%,var(--h) 0,calc(100% - var(--h)) 0,100% 50%,calc(100% - var(--h)) 100%,var(--h) 100%);filter:drop-shadow(0 .2em .4em rgba(10,6,40,.45))}
+.nplate::before{content:'';position:absolute;inset:2px;clip-path:polygon(0 50%,calc(var(--h) - 1px) 0,calc(100% - var(--h) + 1px) 0,100% 50%,calc(100% - var(--h) + 1px) 100%,calc(var(--h) - 1px) 100%);background:linear-gradient(180deg,#7254C9 0%,#4A3399 48%,#2B1E68 100%)}
+.nplate::after{content:'';position:absolute;left:var(--h);right:var(--h);top:3px;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0))}
+.nnm{position:relative;z-index:1;padding:0 calc(var(--h) - .2em);font-family:var(--ui);font-weight:800;font-size:1.3em;letter-spacing:.04em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #1B1150,0 0 .35em rgba(20,10,60,.8)}
+.ntag.on .nplate{background:#E6DCFF;filter:drop-shadow(0 0 .55em rgba(160,130,255,.55)) drop-shadow(0 .2em .4em rgba(10,6,40,.45))}
+.ntag.off{opacity:.36;filter:saturate(.25)}
+.ntag.big{font-size:24px;width:260px}
+.ntag.mini{font-size:11px;width:auto;padding:0}.ntag.mini .nplate{height:2.4em;margin:0 .7em;flex:none;min-width:7em}.ntag.mini .nnm{font-size:1.25em}
+.tgrid{gap:20px 8px;font-size:15px;margin-top:18px}
+.tgrid .ntag{cursor:pointer}.tgrid .ntag:active{transform:scale(.97)}
+.tgrid .ntag.pick .nplate{background:var(--warm);filter:drop-shadow(0 0 .7em rgba(217,188,125,.7))}
+.tgrid .ntag.pick .nplate::before{background:linear-gradient(180deg,#8A69E0 0%,#5A3FB3 48%,#33237A 100%)}
+.tgrid .ntag.lock{opacity:.3;cursor:not-allowed;filter:saturate(.2)}
+.tgrid .ntag.lock::after{content:'입장함';position:absolute;left:50%;bottom:-1.15em;transform:translateX(-50%);font-size:.75em;font-weight:700;color:var(--ts);white-space:nowrap}
+.tgrid .ntag.me:not(.pick) .nplate{background:var(--warm)}
+.lplayers .tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw .6vw;margin-top:.4vw;font-size:1.15vw}
+.lplayers .tgrid .ntag{cursor:default}
+.mtag{display:none}
+.ntag.mini .nline{display:none}.ntag.mini .nplate{margin:0}
 /* 밸런스 팀 편성 */
 .btn.on{background:var(--i300);color:var(--ink)}
 .hsplit{display:grid;gap:8px;margin-top:14px}.hsplit div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);font-size:13px}.hsplit b{font-size:14px}.hsplit span{color:var(--ts);line-height:1.5}
@@ -505,7 +510,7 @@ const DEFAULT_ROSTER = ['구주혜', '김예찬', '김재민', '강유민', '박
 const sortRoster = (list) => [...new Set(list.map((x) => String(x).trim()).filter(Boolean).map((x) => x.slice(0, 10)))].sort((a, b) => a.localeCompare(b, 'ko'));
 // 데블스플랜풍 이름표: 번호 + 이름 + 고유색 띠
 function nameTag(name, no, color, cls = '', extra = '') {
-  return `<span class="ntag ${cls}" style="--c:${color}" ${extra}><span class="ntop"><b>PLAYER</b><b>${String(no || 0).padStart(2, '0')}</b></span><span class="nnm">${esc(name)}</span><i class="nbar"></i></span>`;
+  return `<span class="ntag ${cls}" style="--c:${color}" data-no="${no || ''}" ${extra}><i class="nline"></i><span class="nplate"><span class="nnm">${esc(name)}</span></span></span>`;
 }
 const TEAM_COLORS = ['#7FC4E0', '#FF9AA8', '#8FD6B4', '#E8C77E', '#C3B0F5', '#C9CCD8', '#9FD8E8', '#F4B183', '#B5E3A1', '#E9A6D8', '#A9B8FF', '#F2D98B'];
 const DEFAULT_QUESTIONS = [
@@ -996,7 +1001,7 @@ function Play(room) {
   }
   function render() {
     const me = meP(), t = me && team(me.teamId);
-    $('me').innerHTML = me && t ? `<span class="mtag" style="--c:${t.color}"><b>${String(t.no || 0).padStart(2, '0')}</b>${esc(me.name)}</span>${S.phase !== 'lobby' && S.phase !== 'rules' ? `<span class="mscore">${t.score}점</span>` : ''}` : '';
+    $('me').innerHTML = me && t ? `${nameTag(me.name, t.no, t.color, 'mini')}${S.phase !== 'lobby' && S.phase !== 'rules' ? `<span class="mscore">${t.score}점</span>` : ''}` : '';
     let key, html;
     if (!me || !t || editing) {
       key = 'join|' + JSON.stringify(S.roster) + joining + pickName + (me ? me.name : '');
