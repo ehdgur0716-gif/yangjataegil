@@ -470,16 +470,16 @@ function Net(room, onMsg) {
 /* ================= 진행자 (게임 상태의 주인) ================= */
 const TEAM_COLORS = ['#7FC4E0', '#FF9AA8', '#8FD6B4', '#E8C77E', '#C3B0F5', '#C9CCD8', '#9FD8E8', '#F4B183', '#B5E3A1', '#E9A6D8', '#A9B8FF', '#F2D98B'];
 const DEFAULT_QUESTIONS = [
-  { q: '공과 시작 직전, 학생이 "쌤 오늘 공과 안 하면 안 돼요?"', a: '단호하게 바로 시작', b: '10분만 수다 떨고 시작', rule: 'majority', pts: 1, mult: 1 },
-  { q: '수련회에서 더 기억에 남는 밤은?', a: '첫날 밤', b: '마지막 날 밤', rule: 'minority', pts: 2, mult: 1 },
-  { q: '교사 회의, 언제가 좋을까?', a: '예배 전 30분', b: '예배 후 점심 먹으며', rule: 'majority', pts: 1, mult: 1 },
-  { q: '3주째 안 나오는 학생에게 먼저', a: '전화한다', b: '카톡 보낸다', rule: 'minority', pts: 2, mult: 1 },
-  { q: '학생들이 더 좋아하는 행사는?', a: '달란트 시장', b: '체육대회', rule: 'half', pts: 1, mult: 1 },
-  { q: '암송 대회 1등 상품으로', a: '간식 파티', b: '기프티콘', rule: 'majority', pts: 1, mult: 1 },
-  { q: '예배 중 휴대폰 보는 학생', a: '그 자리에서 조용히 걷는다', b: '예배 끝나고 따로 이야기한다', rule: 'minority', pts: 2, mult: 1 },
-  { q: '다시 이 부서에 온다면', a: '학생으로', b: '교사로', rule: 'majority', pts: 1, mult: 1 },
-  { q: '성탄 발표회 우리 반 무대는', a: '연극', b: '찬양 율동', rule: 'minority', pts: 2, mult: 1 },
-  { q: '오늘 밤 야식', a: '라면', b: '치킨', rule: 'minority', pts: 2, mult: 2 },
+  { q: "짜장? 짬뽕?", a: "짜장", b: "짬뽕", rule: 'majority', pts: 1, mult: 1 },
+  { q: "분반 준비가 미흡한 날, 분반을 시작하려는데 학생이 \"쌤 오늘은 매점 가면 안 돼요?\"", a: "단호하게 바로 시작", b: "매점 가서 간식 사준다", rule: 'majority', pts: 1, mult: 1 },
+  { q: "수련회에서 가장 기억에 남는 순간은?", a: "말씀", b: "교제", rule: 'minority', pts: 1, mult: 1 },
+  { q: "어떤 교사 교제를 더 선호하시나요?", a: "분위기 좋은 교제, 다만 결정할 일이 밀리곤 함", b: "준비가 빨리 진행되는 교제, 다만 가끔 따라가기 힘듦", rule: 'majority', pts: 2, mult: 1 },
+  { q: "한 달간 안 나오는 학생에게, 나는?", a: "전화한다", b: "찾아간다", rule: 'minority', pts: 2, mult: 1 },
+  { q: "학생들이 더 좋아하는 것 같은 일정은?", a: "실내 레크", b: "야외 교제", rule: 'half', pts: 2, mult: 1 },
+  { q: "암송대회 1등 상품으로 좋은 것은?", a: "기프티콘 금액권", b: "골라서 주는 상품", rule: 'majority', pts: 2, mult: 1 },
+  { q: "말씀 시간에 휴대폰 보는 학생이 있다면?", a: "그 자리에서 휴대폰을 수거한다", b: "말씀 끝나고 따로 교제한다", rule: 'minority', pts: 3, mult: 1 },
+  { q: "만약 내가 선택할 수 있다면?", a: "형제 분반을 맡는다", b: "자매 분반을 맡는다", rule: 'majority', pts: 3, mult: 1 },
+  { q: "내가 봉사하며 더 어려운 부분은?", a: "관계 (교사, 학생 등)", b: "기능 (찬양, 교제 인도, 방송\u00a0등)", rule: 'minority', pts: 3, mult: 1 },
 ];
 const SPLIT_COLORS = ['#AAB5E8', '#D9BC7D', '#B9E1D0', '#FFB5BF', '#C9B5F0', '#9FD3E8'];
 function cleanQuestions(list) {
