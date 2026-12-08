@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
 <title>양자택일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0d;--panel:#16161a;--line:#2a2a31;--text:#f4f1ea;--muted:#9a978f;--gold:#d4a84b;--red:#c8102e;--a:#e5484d;--b:#3e8bff;--ok:#2bb673;
   font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
@@ -167,6 +169,73 @@ body.host select,body.host input[type=text],body.host textarea{background:#0f0f1
 .links{font-size:13px;line-height:1.8;word-break:break-all}.links a{color:var(--gold)}
 label.tg{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
 .qedit{width:100%;height:260px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+
+/* ════════ 서바이벌 테마 (검정 · 크림슨 · 실버) ════════ */
+:root{--bg:#050506;--panel:#0d0d10;--line:#26262c;--text:#f3f3f4;--muted:#8b8b92;--gold:#ff3b30;--red:#e10600;--a:#e10600;--b:#d8d8de;--ok:#3ccf8e;--num:'Oswald','Pretendard','Apple SD Gothic Neo',sans-serif}
+.kicker{font-family:var(--num);font-weight:500;letter-spacing:.55em;color:#ff2a1f;text-transform:uppercase}
+.step,.go,.land button{background:var(--red)!important;color:#fff!important;letter-spacing:.04em;box-shadow:0 0 24px rgba(225,6,0,.35)}
+.hbadge,.prule{background:transparent;color:#fff;border:1px solid var(--red);box-shadow:inset 0 0 12px rgba(225,6,0,.25)}
+.hch.B{color:#111}
+/* TV */
+body.screen{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(225,6,0,.16),transparent 70%),var(--bg)}
+body.screen::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.7))}
+body.screen::after{content:'';position:fixed;inset:1vw;pointer-events:none;z-index:6;
+  background:linear-gradient(var(--red),var(--red)) top left/3vw 2px no-repeat,linear-gradient(var(--red),var(--red)) top left/2px 3vw no-repeat,
+  linear-gradient(var(--red),var(--red)) top right/3vw 2px no-repeat,linear-gradient(var(--red),var(--red)) top right/2px 3vw no-repeat,
+  linear-gradient(var(--red),var(--red)) bottom left/3vw 2px no-repeat,linear-gradient(var(--red),var(--red)) bottom left/2px 3vw no-repeat,
+  linear-gradient(var(--red),var(--red)) bottom right/3vw 2px no-repeat,linear-gradient(var(--red),var(--red)) bottom right/2px 3vw no-repeat}
+body.screen header{padding:2vw 2.6vw 0}
+body.screen header b{font-family:var(--num);font-weight:500;font-size:1.25vw;letter-spacing:.55em;color:#ff2a1f}
+body.screen header .htitle{font-style:normal;font-size:1.25vw;font-weight:700;letter-spacing:.3em;color:#fff}
+body.screen header span{font-family:var(--num);font-size:1.25vw;letter-spacing:.3em}
+.lobby .kicker{font-size:1.5vw;margin-bottom:1.2vw}
+.lobby h1{color:#fff;text-shadow:0 0 4vw rgba(225,6,0,.35);letter-spacing:.04em}
+.lobby .eng{font-family:var(--num);font-size:1.6vw;letter-spacing:.9em;color:var(--muted);margin-top:1vw}
+.qr .code{border-radius:.3vw;box-shadow:0 0 0 .25vw var(--red),0 0 3vw rgba(225,6,0,.4)}
+.lteam,.rk-row,.st,.rank{border-radius:.3vw}
+.srule .badge{background:transparent;color:#fff;border:1px solid var(--red);border-radius:.3vw;padding:.45vw 1.4vw;box-shadow:inset 0 0 1.4vw rgba(225,6,0,.25)}
+.srule .badge i{font-style:normal;font-family:var(--num);font-weight:500;letter-spacing:.35em;color:var(--red);margin-right:1vw}
+.qtext{text-shadow:0 0 2vw rgba(0,0,0,.6)}
+.side{border-radius:.4vw;border:1px solid var(--line)}
+.side.A{background:linear-gradient(160deg,#2a0302 0%,#0c0506 70%)}
+.side.B{background:linear-gradient(160deg,#25252b 0%,#0b0b0e 70%)}
+.side .tag{font-family:var(--num);font-weight:700;border-radius:.3vw}
+.side.B .tag{color:#111}
+.side.B .bar{background:#fff;opacity:.1}
+.side .count,.rk-row .sc,.st .t,.rank .s,.stimer,.pts,.rk-row .n,.st .n,.rank .n{font-family:var(--num);font-weight:700}
+.side.win{border:1px solid var(--red);box-shadow:0 0 4vw rgba(225,6,0,.5),inset 0 0 3vw rgba(225,6,0,.22)}
+.side.lose{opacity:.35;filter:grayscale(.6)}
+.rk-row.top{border-color:var(--red);border-left-color:var(--c);box-shadow:0 0 1.8vw rgba(225,6,0,.4)}
+.rk-row .n,.st .n,.rank .n{color:#fff}
+.rk-row .sc small,.st .g,.msg{color:var(--red)}
+body.screen aside h4{font-family:var(--num);font-weight:500;color:var(--red);letter-spacing:.55em}
+.progress .fill{background:var(--red);box-shadow:0 0 1vw rgba(225,6,0,.6)}
+.stimer.hot{color:var(--red);text-shadow:0 0 2vw rgba(225,6,0,.8)}
+.scores h2 .kicker,.final .kicker{display:block;font-size:1.3vw;margin-bottom:.8vw}
+.final h2{color:#fff;font-size:3.4vw;letter-spacing:.2em}
+.rank.first{border-color:var(--red);box-shadow:0 0 3vw rgba(225,6,0,.45)}
+.rank.first .n{color:var(--red)}
+.teamaw span{border-radius:.3vw}
+/* 휴대폰 */
+body.play{background:radial-gradient(ellipse 120% 50% at 50% -10%,rgba(225,6,0,.22),transparent 70%),var(--bg)}
+.ptop b{font-family:var(--num);font-weight:500;color:var(--red);letter-spacing:.45em}
+.pwrap h1{color:#fff}
+.pwrap .kicker{font-size:12px;margin-top:24px}
+.tbtn,.pwrap input[type=text]{border-radius:6px}
+.pch{border-radius:8px}
+.pch.A{background:linear-gradient(160deg,#b10500,#3a0201)}
+.pch.B{background:linear-gradient(160deg,#4a4a52,#16161a)}
+.pch .k{font-family:var(--num);border-radius:6px}
+.pch.sel{border-color:#fff;box-shadow:0 0 24px rgba(225,6,0,.5)}
+.pts{color:var(--red);text-shadow:0 0 24px rgba(225,6,0,.6)}
+/* 진행자 */
+body.host{background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(225,6,0,.12),transparent 70%),var(--bg)}
+.hhead b{font-family:var(--num);font-weight:500;color:var(--red);letter-spacing:.45em}
+.card{border-radius:8px}
+.now .ab .A{background:#2a0302}.now .ab .B{background:#25252b}
+.qi.cur{background:#1c0606;outline:1px solid var(--red)}
+.hbar i{background:var(--red)}
+.land h1{color:#fff;text-shadow:0 0 40px rgba(225,6,0,.4)}
 </style>
 </head>
 <body>
@@ -479,7 +548,7 @@ function Host(room) {
 /* ================= 공용 화면 (TV) ================= */
 function Screen(room) {
   document.body.className = 'screen';
-  $('root').innerHTML = `<header><b>양자택일</b><span id="qpos"></span></header><div class="stage"><main id="main"><div class="waitbig">진행자 화면과 연결하는 중…<br><span style="font-size:1.3vw">진행자 화면이 열려 있어야 합니다</span></div></main><aside><h4>RANKING</h4><div class="rk-list" id="rk"></div></aside></div>`;
+  $('root').innerHTML = `<header><b>MAIN MATCH</b><em class="htitle">양자택일</em><span id="qpos"></span></header><div class="stage"><main id="main"><div class="waitbig">진행자 화면과 연결하는 중…<br><span style="font-size:1.3vw">진행자 화면이 열려 있어야 합니다</span></div></main><aside><h4>RANKING</h4><div class="rk-list" id="rk"></div></aside></div>`;
   let S = null, sig = '', lastTs = 0;
   const joinUrl = `${BASE_URL}?j=${room}`;
   const net = Net(room, (ch, m) => { if (ch === 'state' && m.view && m.view.ts >= lastTs) { lastTs = m.view.ts; S = m.view; render(); } });
@@ -505,7 +574,7 @@ function Screen(room) {
   function lobby() {
     const teams = S.teams.map((t) => { const mem = S.players.filter((p) => p.teamId === t.id);
       return `<div class="lteam"><h3><i style="background:${t.color}"></i>${esc(t.name)} <span class="muted" style="font-size:1.1vw">${mem.length}명</span></h3><div class="chips">${mem.map((p) => `<span class="chip">${esc(p.name)}</span>`).join('') || '<span class="muted" style="font-size:1.1vw">아직 없음</span>'}</div></div>`; }).join('');
-    return `<div class="lobby"><div><h1>양자<em>택일</em></h1><div class="sub">휴대폰 카메라로 QR을 찍고<br>이름과 팀을 고르세요.</div>
+    return `<div class="lobby"><div><h1>양자<em>택일</em></h1><div class="eng">BINARY CHOICE</div><div class="sub">휴대폰 카메라로 QR을 찍고<br>이름과 팀을 고르세요.</div>
       <div class="qr"><div class="code">${qrSvg(joinUrl)}</div><div class="url"><small>또는 주소창에 입력</small>${esc(joinUrl.replace(/^https?:\/\//, ''))}</div></div></div><div class="lteams">${teams}</div></div>`;
   }
   function question() {
@@ -525,7 +594,7 @@ function Screen(room) {
       const aw = S.teams.map((t) => { const s = S.players.filter((p) => p.teamId === t.id).reduce((a, p) => a + (p.award || 0), 0); return s ? `<span style="border-color:${t.color}">${esc(t.name)} <b class="gold">+${s}</b></span>` : ''; }).join('');
       bottom = `<div class="msg">${esc(S.result.message)}</div><div class="teamaw">${aw}</div>`;
     } else bottom = `<div class="foot"><div class="progress"><div class="txt" id="ptxt"></div><div class="track"><div class="fill" id="pfill"></div></div></div><div class="stimer" id="stimer"></div></div>`;
-    return `<div class="qwrap"><div class="srule"><span class="badge">${esc(ruleLabel(q))}</span><span class="help">${esc(ruleHelp(q))}</span></div>
+    return `<div class="qwrap"><div class="srule"><span class="badge"><i>RULE</i>${esc(ruleLabel(q))}</span><span class="help">${esc(ruleHelp(q))}</span></div>
       <div class="qtext">${esc(q.q)}</div><div class="sides">${side('A')}${side('B')}</div>${bottom}</div>${S.phase === 'closed' ? '<div class="stamp">투표 마감</div>' : ''}`;
   }
   function scoreTable() {
@@ -536,14 +605,14 @@ function Screen(room) {
       const mem = S.players.filter((p) => p.teamId === t.id).map((p) => `${esc(p.name)}${p.choice ? ` ${p.choice}` : ''}${p.award ? ` <b>+${p.award}</b>` : ''}`).join(' · ');
       return `<div class="st" style="border-left:.5vw solid ${t.color};animation-delay:${i * 0.12}s"><span class="n">${t.rank}위${mv}</span><span class="who">${esc(t.name)}<small>${mem}</small></span><span class="g ${t.gain ? '' : 'zero'}">${t.gain ? '+' + t.gain : '0'}</span><span class="t">${t.score}</span></div>`;
     }).join('');
-    return `<div class="scores"><h2>점수표<small>QUESTION ${S.qIndex + 1} 반영</small></h2><div class="st head"><span>순위</span><span>팀 · 선택 · 득점</span><span style="text-align:right">이번 문항</span><span style="text-align:right">누적</span></div>${rows}</div>`;
+    return `<div class="scores"><h2><span class="kicker">SCORE BOARD</span>점수표<small>QUESTION ${S.qIndex + 1} 반영</small></h2><div class="st head"><span>순위</span><span>팀 · 선택 · 득점</span><span style="text-align:right">이번 문항</span><span style="text-align:right">누적</span></div>${rows}</div>`;
   }
   function final() {
     const ranked = [...S.teams].sort((a, b) => b.score - a.score);
-    return `<div class="final"><h2>FINAL RESULT</h2>${ranked.map((t, i) => `<div class="rank ${t.rank === 1 ? 'first' : ''}" style="border-left:.6vw solid ${t.color};animation-delay:${(ranked.length - i) * 0.6}s"><span class="n">${t.rank}위</span><span>${esc(t.name)}<span class="m">${S.players.filter((p) => p.teamId === t.id).map((p) => esc(p.name)).join(' · ')}</span></span><span class="s">${t.score}</span></div>`).join('')}</div>`;
+    return `<div class="final"><span class="kicker">FINAL RANKING</span><h2>최종 순위</h2>${ranked.map((t, i) => `<div class="rank ${t.rank === 1 ? 'first' : ''}" style="border-left:.6vw solid ${t.color};animation-delay:${(ranked.length - i) * 0.6}s"><span class="n">${t.rank}위</span><span>${esc(t.name)}<span class="m">${S.players.filter((p) => p.teamId === t.id).map((p) => esc(p.name)).join(' · ')}</span></span><span class="s">${t.score}</span></div>`).join('')}</div>`;
   }
   function render() {
-    $('qpos').textContent = S.qIndex >= 0 && S.phase !== 'lobby' && S.phase !== 'final' ? `${S.qIndex + 1} / ${S.total}` : '';
+    $('qpos').textContent = S.qIndex >= 0 && S.phase !== 'lobby' && S.phase !== 'final' ? `Q${String(S.qIndex + 1).padStart(2, '0')} / ${String(S.total).padStart(2, '0')}` : '';
     board();
     let key;
     if (S.phase === 'lobby') key = 'lobby|' + JSON.stringify(S.players.map((p) => [p.name, p.teamId])) + JSON.stringify(S.teams.map((t) => t.name));
@@ -584,7 +653,7 @@ function Play(room) {
     pickTeam = pickTeam || (me && me.teamId) || null;
     const teams = S.teams.map((t) => { const mem = S.players.filter((p) => p.teamId === t.id).map((p) => p.name);
       return `<button class="tbtn ${pickTeam === t.id ? 'on' : ''}" style="--c:${t.color}" data-team="${t.id}">${esc(t.name)}<small>${mem.length ? esc(mem.join(', ')) : '아직 없음'}</small></button>`; }).join('');
-    return `<h1>양자<em>택일</em></h1><div class="muted">이름과 팀을 정하면 시작합니다.</div>
+    return `<div class="kicker">MAIN MATCH</div><h1 style="margin-top:6px">양자<em>택일</em></h1><div class="muted">이름과 팀을 정하면 시작합니다.</div>
       <label>이름</label><input id="name" type="text" maxlength="10" placeholder="예: 강동혁" value="${esc(name)}" autocomplete="off">
       <label>팀</label><div class="tgrid">${teams}</div><button class="go" id="join" ${joining ? 'disabled' : ''}>참가하기</button><div class="err" id="err"></div>`;
   }
@@ -597,13 +666,13 @@ function Play(room) {
   }
   function rView() {
     const q = S.question, me = meP(), my = me.choice, pts = me.award || 0, t = team(me.teamId);
-    const mine = my ? `<span class="chosen"><b style="background:${my === 'A' ? 'var(--a)' : 'var(--b)'}">${my}</b>${esc(my === 'A' ? q.a : q.b)}</span>` : '<span class="chosen">선택하지 않음</span>';
+    const mine = my ? `<span class="chosen"><b style="background:${my === 'A' ? 'var(--a)' : 'var(--b)'};color:${my === 'A' ? '#fff' : '#111'}">${my}</b>${esc(my === 'A' ? q.a : q.b)}</span>` : '<span class="chosen">선택하지 않음</span>';
     const extra = S.phase === 'scores' && t ? `<div class="muted" style="margin-top:12px">${esc(t.name)} 누적 ${t.score}점 · ${t.rank}위</div>` : '<div class="muted" style="margin-top:12px">점수표는 곧 반영됩니다</div>';
     return `<div class="center">${mine}<div class="pts ${pts ? '' : 'zero'}">${pts ? '+' + pts : '0'}</div><div class="muted">${esc(S.result ? S.result.message : '')}</div>${extra}</div>`;
   }
   function fView() {
     const me = meP(), ranked = [...S.teams].sort((a, b) => b.score - a.score);
-    return `<div class="center"><div class="big gold" style="letter-spacing:.2em">FINAL</div>${ranked.map((t) => `<div class="rankrow ${t.id === me.teamId ? 'mine' : ''}" style="--c:${t.color}"><span>${t.rank}위 ${esc(t.name)}</span><b>${t.score}</b></div>`).join('')}</div>`;
+    return `<div class="center"><div class="kicker">FINAL RANKING</div>${ranked.map((t) => `<div class="rankrow ${t.id === me.teamId ? 'mine' : ''}" style="--c:${t.color}"><span>${t.rank}위 ${esc(t.name)}</span><b>${t.score}</b></div>`).join('')}</div>`;
   }
   function render() {
     const me = meP(), t = me && team(me.teamId);
@@ -654,7 +723,7 @@ function Play(room) {
 function Landing() {
   document.body.className = 'landing';
   const last = store.get('yj-last-room', null);
-  $('root').innerHTML = `<div class="land"><h1>양자<em>택일</em></h1>
+  $('root').innerHTML = `<div class="land"><div class="kicker" style="font-size:14px">MAIN MATCH</div><h1>양자<em>택일</em></h1>
     <p>진행자용 페이지입니다. 새 게임을 만들면 진행자 화면이 열리고,<br>TV 공용 화면 링크와 참가자 QR이 만들어집니다.</p>
     <button id="new">새 게임 만들기</button>
     ${last ? `<button id="cont" style="background:#24242b;color:var(--text);margin-top:10px">이어서 진행하기 (방 ${esc(last)})</button>` : ''}</div>`;
