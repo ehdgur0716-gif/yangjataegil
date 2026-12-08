@@ -408,26 +408,27 @@ body.host select,body.host input[type=text],body.host textarea{background:var(--
 .mscore{margin-left:8px;font-weight:700;color:var(--tl)}
 /* 이름표: 데블스플랜 참고형 (육각 판 + 양옆 마름모) */
 .ntag{--h:1.15em;position:relative;display:flex;align-items:center;min-width:0;padding:.35em 0;user-select:none;transition:opacity .25s,filter .25s,transform .1s}
-.nline{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,#8F7FD6,#C9BEF5 50%,#8F7FD6)}
-.nline::before,.nline::after{content:'';position:absolute;top:50%;width:.52em;height:.52em;background:var(--c);border:1px solid #DCD3FF;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 .4em rgba(0,0,0,.35)}
+.nline{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,#6978B8,#C3CCF2 50%,#6978B8)}
+.nline::before,.nline::after{content:'';position:absolute;top:50%;width:.52em;height:.52em;background:var(--c);border:1px solid #DDE2FA;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 .4em rgba(0,0,0,.35)}
 .nline::before{left:.12em}.nline::after{right:.12em}
-.nplate{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:2.6em;margin:0 .85em;background:#BBA9F4;clip-path:polygon(0 50%,var(--h) 0,calc(100% - var(--h)) 0,100% 50%,calc(100% - var(--h)) 100%,var(--h) 100%);filter:drop-shadow(0 .2em .4em rgba(10,6,40,.45))}
-.nplate::before{content:'';position:absolute;inset:2px;clip-path:polygon(0 50%,calc(var(--h) - 1px) 0,calc(100% - var(--h) + 1px) 0,100% 50%,calc(100% - var(--h) + 1px) 100%,calc(var(--h) - 1px) 100%);background:linear-gradient(180deg,#7254C9 0%,#4A3399 48%,#2B1E68 100%)}
+.nplate{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:2.6em;margin:0 .85em;background:#AAB5E8;clip-path:polygon(0 50%,var(--h) 0,calc(100% - var(--h)) 0,100% 50%,calc(100% - var(--h)) 100%,var(--h) 100%);filter:drop-shadow(0 .2em .4em rgba(10,6,40,.45))}
+.nplate::before{content:'';position:absolute;inset:2px;clip-path:polygon(0 50%,calc(var(--h) - 1px) 0,calc(100% - var(--h) + 1px) 0,100% 50%,calc(100% - var(--h) + 1px) 100%,calc(var(--h) - 1px) 100%);background:linear-gradient(180deg,#6F7FC4 0%,#4A5590 48%,#2A3160 100%)}
 .nplate::after{content:'';position:absolute;left:var(--h);right:var(--h);top:3px;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0))}
-.nnm{position:relative;z-index:1;padding:0 calc(var(--h) - .2em);font-family:var(--ui);font-weight:800;font-size:1.3em;letter-spacing:.04em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #1B1150,0 0 .35em rgba(20,10,60,.8)}
-.ntag.on .nplate{background:#E6DCFF;filter:drop-shadow(0 0 .55em rgba(160,130,255,.55)) drop-shadow(0 .2em .4em rgba(10,6,40,.45))}
+.nnm{position:relative;z-index:1;padding:0 .55em;font-family:var(--serif);font-weight:700;font-size:1.32em;letter-spacing:.06em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #161B3A,0 0 .35em rgba(14,18,48,.8)}
+.ntag.on .nplate{background:#ECEEFA;filter:drop-shadow(0 0 .55em rgba(170,181,232,.55)) drop-shadow(0 .2em .4em rgba(10,6,40,.45))}
 .ntag.off{opacity:.36;filter:saturate(.25)}
 .ntag.big{font-size:24px;width:260px}
 .ntag.mini{font-size:11px;width:auto;padding:0}.ntag.mini .nplate{height:2.4em;margin:0 .7em;flex:none;min-width:7em}.ntag.mini .nnm{font-size:1.25em}
 .tgrid{gap:20px 8px;font-size:15px;margin-top:18px}
 .tgrid .ntag{cursor:pointer}.tgrid .ntag:active{transform:scale(.97)}
 .tgrid .ntag.pick .nplate{background:var(--warm);filter:drop-shadow(0 0 .7em rgba(217,188,125,.7))}
-.tgrid .ntag.pick .nplate::before{background:linear-gradient(180deg,#8A69E0 0%,#5A3FB3 48%,#33237A 100%)}
+.tgrid .ntag.pick .nplate::before{background:linear-gradient(180deg,#7E8ED4 0%,#56619F 48%,#2F376B 100%)}
 .tgrid .ntag.lock{opacity:.3;cursor:not-allowed;filter:saturate(.2)}
 .tgrid .ntag.lock::after{content:'입장함';position:absolute;left:50%;bottom:-1.15em;transform:translateX(-50%);font-size:.75em;font-weight:700;color:var(--ts);white-space:nowrap}
 .tgrid .ntag.me:not(.pick) .nplate{background:var(--warm)}
 .lplayers .tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw .6vw;margin-top:.4vw;font-size:1.15vw}
 .lplayers .tgrid .ntag{cursor:default}
+.lplayers .ntag .nnm{font-size:1.22em;letter-spacing:.02em}
 .mtag{display:none}
 .ntag.mini .nline{display:none}.ntag.mini .nplate{margin:0}
 /* 밸런스 팀 편성 */
